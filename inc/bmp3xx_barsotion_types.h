@@ -18,34 +18,35 @@ typedef struct bmp3xx_int_cfg
 {
 	enum BMP3XX_INT_O drive;
 	enum BMP3XX_INT_LVL level;
-	bool latch_en;
-	bool fwtm_en;
-	bool ffull_en;
-	bool drdy_en;
+	uint8_t latch_en;
+	uint8_t fwtm_en;
+	uint8_t ffull_en;
+	uint8_t drdy_en;
 } _bmo3xx_barsotion_int_cfg_t;
 
 typedef struct bmp3xx_cfg
 {
 	struct bmp3xx_fifo_cfg fifo;
 	struct bmp3xx_int_cfg interrupt;
+	enum BMP3XX_MODE mode;
 	struct
 	{
-		bool en;
+		uint8_t en;
 		enum BMP3XX_OVS ovs;
 	} press;
 	struct
 	{
-		bool en;
+		uint8_t en;
 		enum BMP3XX_OVS ovs;
 	} temp;
 	struct
 	{
-		bool en;
+		uint8_t en;
 		enum BMP3XX_IIR_FILT_COEF coef;
 	} iir_filt;
 	struct
 	{
-		bool en;
+		uint8_t en;
 		enum BMP3XX_I2C_WDT timeout;
 	} i2c_wdt;
 	enum BMP3XX_SPI_MODE spi_mode;
